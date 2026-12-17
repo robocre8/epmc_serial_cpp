@@ -47,12 +47,10 @@ A simple way to get started is simply to try out and follow the example code in 
 - You can follow the pattern used in the example `motor_control.cpp` and `four_motor_support.cpp` in your own code.
 
 
-## Basic Library functions and usage (Motor Control Default - two motor support module)
+## Basic Library functions and usage
 
 - connect to epmc_driver shield module
   > epmc_serial::EPMCSerialClient controller
-  >
-  > controller.supportedNumOfMotors(epmc_serial::SupportedNumOfMotors::TWO)
   >
   > controller.connect("port_name or port_path")
 
@@ -72,56 +70,13 @@ A simple way to get started is simply to try out and follow the example code in 
   > controller.getCmdTimeout() // returns std::tuple -> bool, float
 
 - read motors angular position and angular velocity
-  > controller.readMotorData() // returns std::tuple -> bool, std::vector<float> (pos0, pos1, vel0, vel1)
+  > controller.readData() // returns std::tuple -> bool, std::vector<float> (pos0, pos1, vel0, vel1)
 
 - read motors angular position
   > controller.readPos() // returns std::tuple -> bool, std::vector<float> (pos0, pos1)
 
 - read motors angular velocity
   > controller.readVel() // returns std::tuple -> bool, std::vector<float> (vel0, vel1)
-
-- read motor maximum commandable angular velocity
-  > controller.getMaxVel(motor_no) // returns std::tuple -> bool, float
-  > maxVel0 or maxVel1 based on the specified motor number
-
-- while these function above help communicate with the already configure EPMC module, more examples of advanced funtions usage for parameter tuning can be found in the [epmc_setup_application](https://github.com/robocre8/epmc_setup_application) source code
-
-#
-
-## Basic Library functions and usage (Motor Control - four motor support module)
-
-- connect to epmc_driver shield module
-  > epmc_serial::EPMCSerialClient controller
-  >
-  >  _//ensure you set/call **supportedNumOfMotors()** before **connect()** as below:_
-  >
-  > controller.supportedNumOfMotors(epmc_serial::SupportedNumOfMotors::FOUR)
-  >
-  > controller.connect("port_name or port_path")
-
-- clear speed, position, e.t.c data buffer on the EPMC module
-  > controller.clearDataBuffer() // returns bool -> success
-
-- send target angular velocity command
-  > controller.writeSpeed(motor0_TargetVel, motor1_TargetVel, motor2_TargetVel, motor3_TargetVel)
-
-- send PWM command
-  > controller.writePWM(motor0_PWM, motor1_PWM, motor2_PWM, motor3_PWM)
-
-- set motor command timeout
-  > controller.setCmdTimeout(timeout_ms)
-
-- get motor command timeout
-  > controller.getCmdTimeout() // returns std::tuple -> bool, float
-
-- read motors angular position and angular velocity
-  > controller.readMotorData() // returns std::tuple -> bool, std::vector<float> (pos0, pos1, pos2, pos3, vel0, vel1, vel2, vel3)
-
-- read motors angular position
-  > controller.readPos() // returns std::tuple -> bool, std::vector<float> (pos0, pos1, pos2, pos3)
-
-- read motors angular velocity
-  > controller.readVel() // returns std::tuple -> bool, std::vector<float> (vel0, vel1, vel2, vel3)
 
 - read motor maximum commandable angular velocity
   > controller.getMaxVel(motor_no) // returns std::tuple -> bool, float

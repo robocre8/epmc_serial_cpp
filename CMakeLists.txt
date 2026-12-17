@@ -6,6 +6,3 @@ include_directories(include)
 add_executable( motor_control examples/motor_control.cpp )
 target_link_libraries( motor_control serial )
 
-add_executable( four_motor_support examples/four_motor_support.cpp )
-target_link_libraries( four_motor_support serial )
-
