@@ -19,7 +19,8 @@ void delay_ms(unsigned long milliseconds)
 int main(int argc, char **argv)
 {
   // variable for communication
-  bool success; float val0;
+  bool success; 
+  float val0;
   std::vector<float> val;
 
   float pos0=0.0, pos1=0.0;
@@ -39,15 +40,11 @@ int main(int argc, char **argv)
   float readTimeInterval = 0.02; // 50Hz
 
   // EPMC Connect
-  std::string serial_port = "/dev/ttyACM0";
-  int serial_baudrate = 115200;
-  int serial_timeout_ms = 18; // value < 20ms (50 Hz comm)
-  controller.connect(serial_port, serial_baudrate, serial_timeout_ms);
-  
-  success = controller.clearDataBuffer();
-  controller.writeSpeed(v, v);
+  std::string serial_port = "/dev/ttyUSB0";
+  controller.connect(serial_port);
+  controller.writeSpeed(0.0, 0.0);
 
-  int motor_cmd_timeout_ms = 10000;
+  int motor_cmd_timeout_ms = 6000;
   controller.setCmdTimeout(motor_cmd_timeout_ms); // set motor command timeout
   std::tie(success, val0) = controller.getCmdTimeout();
   if (success) { // only update if read was successfull
@@ -90,7 +87,7 @@ int main(int argc, char **argv)
     {
 
       // controller.writeSpeed(v, v);
-      std::tie(success, val) = controller.readMotorData();
+      std::tie(success, val) = controller.readData();
       if (success) { // only update if read was successfull
         pos0 = val.at(0); pos1 = val.at(1);
         vel0 = val.at(2); vel1 = val.at(3);
